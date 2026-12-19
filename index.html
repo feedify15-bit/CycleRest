@@ -2,43 +2,58 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f3e9">
-  <title>CycleRest — Rest Better. Waste Less. Small Change. Big Impact.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f2ea">
+  <title>CycleRest — Sustainable Ergonomic Comfort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green: #40583e;
-      --green2: #71866a;
-      --sage: #aeb99c;
-      --pale: #dfe3cf;
-      --cream: #f6f3e9;
-      --paper: #fffdf7;
-      --beige: #e9dfd0;
-      --ink: #263526;
-      --muted: #687365;
-      --line: #e6e2d7;
-      --shadow: 0 18px 50px rgba(48, 65, 44, 0.10);
+      --green-dark: #2d4427;
+      --green-mid: #3e5936;
+      --green-soft: #6f8468;
+      --sage: #b8c2ad;
+      --pale: #e3e7db;
+      --cream: #f4f2ea;
+      --paper: #ffffff;
+      --ink: #1e281d;
+      --muted: #5c665a;
+      --line: rgba(45, 68, 39, 0.12);
+      --shadow-sm: 0 4px 20px rgba(30, 40, 29, 0.04);
+      --shadow-md: 0 16px 40px rgba(30, 40, 29, 0.08);
+      --shadow-lg: 0 24px 60px rgba(30, 40, 29, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 80px;
+      scroll-padding-top: 90px;
       font-size: 16px;
     }
 
     body {
-      margin: 0;
       background: var(--cream);
       color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      width: 100%;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     a {
@@ -55,283 +70,301 @@
     }
 
     .container {
-      width: min(1180px, calc(100% - clamp(24px, 5vw, 48px)));
-      margin: auto;
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
-    /* Header & Navigasi */
+    /* Typography Helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-mid);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--green-mid);
+    }
+
+    h1, h2, h3 {
+      color: var(--green-dark);
+      line-height: 1.12;
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Header & Navigation */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 253, 247, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(64, 88, 62, 0.08);
+      z-index: 100;
+      background: rgba(244, 242, 234, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease;
     }
 
     .nav {
-      height: clamp(64px, 8vh, 76px);
+      height: 80px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 24px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: clamp(1.1rem, 2.5vw, 1.25rem);
-      letter-spacing: -0.04em;
-      color: var(--green);
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
-      background: var(--green);
+      background: var(--green-dark);
       color: #fff;
-      border-radius: 50% 50% 50% 8px;
+      border-radius: 50% 50% 50% 6px;
       font-size: 18px;
-      transform: rotate(-12deg);
-      flex-shrink: 0;
+      transform: rotate(-10deg);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 32px;
       font-size: 0.9rem;
-      color: #465345;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .nav-links a {
-      transition: color 0.2s;
+      transition: color 0.2s ease;
+      position: relative;
     }
 
-    .nav-links a:hover {
-      color: var(--green2);
+    .nav-links a:not(.nav-cta):hover {
+      color: var(--green-dark);
     }
 
     .nav-cta {
-      padding: 10px 17px;
-      border-radius: 99px;
-      background: var(--green);
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--green-dark);
       color: #fff !important;
-      font-weight: 650;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-mid);
+      transform: translateY(-1px);
     }
 
     .menu-toggle {
       display: none;
       border: 1px solid var(--line);
       background: var(--paper);
-      border-radius: 12px;
-      width: 42px;
-      height: 42px;
-      color: var(--green);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      color: var(--green-dark);
       font-size: 20px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: clamp(20px, 4vw, 40px) 0 24px;
-    }
-
-    .hero-panel {
-      min-height: clamp(380px, 50dvh, 470px);
-      border-radius: clamp(20px, 3vw, 30px);
-      overflow: hidden;
-      background: linear-gradient(110deg, #f8f5ec 0%, #f8f5ec 46%, #e4e6d6 100%);
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
       align-items: center;
-      position: relative;
-      box-shadow: var(--shadow);
+      justify-content: center;
     }
 
-    .hero-copy {
-      padding: clamp(28px, 5vw, 54px) 24px clamp(28px, 5vw, 54px) 7%;
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--green2);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow:before {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: var(--green2);
-    }
-
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.5vw, 3.8rem);
-      line-height: 1.08;
-      letter-spacing: -0.05em;
-      color: #31452f;
-      margin: 16px 0 16px;
-      max-width: 580px;
-    }
-
-    h1 span {
-      color: #71866a;
-    }
-
-    .hero-copy p {
-      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-      max-width: 440px;
-      color: #53604f;
-      margin-bottom: 24px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
+      gap: 10px;
+      padding: 14px 26px;
       border-radius: 999px;
-      border: 1px solid var(--green);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(64, 88, 62, 0.14);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: var(--green);
+      background: var(--green-dark);
       color: #fff;
     }
 
+    .btn-primary:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(45, 68, 39, 0.2);
+    }
+
     .btn-outline {
-      color: var(--green);
+      border-color: var(--green-dark);
+      color: var(--green-dark);
       background: transparent;
     }
 
-    .hero-art {
-      height: 100%;
-      min-height: 340px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      padding: 24px 24px 24px 16px;
+    .btn-outline:hover {
+      background: var(--green-dark);
+      color: #fff;
+      transform: translateY(-2px);
     }
 
-    .wristrest-svg {
+    /* Hero Section */
+    .hero {
+      padding: 40px 0 32px;
+    }
+
+    .hero-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-copy {
+      padding: 64px 48px 64px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      font-weight: 700;
+      margin: 20px 0 18px;
+      color: var(--green-dark);
+    }
+
+    .hero-copy h1 span {
+      color: var(--green-soft);
+      font-style: italic;
+    }
+
+    .hero-copy p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-art {
+      position: relative;
+      background: var(--pale);
+      min-height: 460px;
+      overflow: hidden;
+    }
+
+    .hero-photo {
       width: 100%;
-      max-width: 440px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 18px 28px rgba(48, 65, 44, 0.14));
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .floating-note {
       position: absolute;
       bottom: 28px;
       left: 28px;
-      background: rgba(255, 253, 247, 0.96);
-      backdrop-filter: blur(8px);
-      padding: 10px 16px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
       font-size: 0.82rem;
-      color: var(--green);
-      font-weight: 700;
-      border: 1px solid rgba(64, 88, 62, 0.1);
+      color: var(--green-dark);
+      font-weight: 600;
+      border: 1px solid rgba(45, 68, 39, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Featured Product Showcase */
+    /* Featured Product Strip */
     .showcase-strip {
-      margin-top: 20px;
+      margin-top: 24px;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 22px 26px;
+      border-radius: var(--radius-md);
+      padding: 24px 32px;
       display: grid;
-      grid-template-columns: 220px 1fr auto;
-      gap: 24px;
+      grid-template-columns: 260px 1fr auto;
+      gap: 32px;
       align-items: center;
-      box-shadow: 0 12px 32px rgba(48, 65, 44, 0.06);
+      box-shadow: var(--shadow-sm);
     }
 
-    .showcase-thumb-box {
+    .showcase-thumb {
       width: 100%;
-      height: 145px;
-      border-radius: 16px;
-      background: #f2efe4;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      padding: 12px;
-    }
-
-    .showcase-thumb-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
     }
 
     .showcase-badge {
       display: inline-block;
-      background: #e7eadb;
-      color: var(--green);
+      background: var(--pale);
+      color: var(--green-dark);
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 12px;
-      border-radius: 99px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .showcase-body h2 {
-      font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-      letter-spacing: -0.04em;
-      color: #31452f;
-      margin-bottom: 6px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
     }
 
     .showcase-body p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       max-width: 520px;
     }
 
     .showcase-specs {
       display: flex;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--green);
+      color: var(--green-mid);
     }
 
     .showcase-action {
@@ -339,1112 +372,133 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 12px;
     }
 
     .showcase-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--green);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
     }
 
-    /* General Sections */
+    /* Sections */
     .section {
-      padding: clamp(42px, 6vw, 64px) 0;
+      padding: 80px 0;
     }
 
     .section-head {
       text-align: center;
-      max-width: 650px;
-      margin: 0 auto 30px;
+      max-width: 640px;
+      margin: 0 auto 48px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.85rem, 3.5vw, 2.8rem);
-      letter-spacing: -0.05em;
-      line-height: 1.1;
-      margin: 12px 0;
-      color: #31452f;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      margin: 14px 0;
     }
 
     .section-head p {
       color: var(--muted);
-      margin: 0;
+      font-size: 1rem;
     }
 
+    /* How It Works Steps */
     .steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 20px;
     }
 
     .step {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
       text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
 
     .step-icon {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: #e7e9d9;
-      color: var(--green);
+      background: var(--pale);
+      color: var(--green-dark);
       display: grid;
       place-items: center;
-      font-size: 1.55rem;
-      margin: 0 auto 14px;
+      font-size: 1.5rem;
+      margin: 0 auto 18px;
     }
 
     .step h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
     }
 
     .step p {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin: 0;
     }
 
     /* About Section */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-      background: #e9eadb;
-      border-radius: 26px;
+      background: var(--green-dark);
+      color: #f4f2ea;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow-lg);
     }
 
     .about-copy {
-      padding: 40px 0 40px 44px;
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-copy .eyebrow {
+      color: var(--sage);
+    }
+
+    .about-copy .eyebrow::before {
+      background: var(--sage);
     }
 
     .about-copy h2 {
-      font-size: clamp(1.85rem, 3vw, 2.4rem);
-      letter-spacing: -0.05em;
-      line-height: 1.1;
-      margin: 12px 0;
+      font-family: var(--font-serif);
+      color: #ffffff;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      margin: 16px 0 18px;
     }
 
     .about-copy p {
-      color: #586451;
-      max-width: 470px;
-    }
-
-    .about-visual {
-      height: 100%;
-      min-height: 300px;
-      display: grid;
-      place-items: center;
-      padding: 28px;
-    }
-
-    .about-visual svg {
-      width: 100%;
-      max-width: 380px;
-      height: auto;
-      display: block;
+      color: rgba(244, 242, 234, 0.82);
+      font-size: 0.98rem;
+      max-width: 460px;
     }
 
     .impact-line {
       display: flex;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      margin-top: 20px;
-      color: var(--green);
-      font-weight: 700;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 600;
       font-size: 0.86rem;
+      color: var(--sage);
     }
 
-    .impact-line span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .about-image-wrap {
+      position: relative;
+      min-height: 380px;
     }
-
-    /* Products Grid */
-    .product-section {
-      background: #e8eadc;
-      border-radius: 28px;
-      padding: clamp(24px, 4vw, 42px);
-      margin-top: 10px;
-    }
-
-    .product-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .product-head h2 {
-      font-size: clamp(1.8rem, 3vw, 2.3rem);
-      letter-spacing: -0.05em;
-      margin: 8px 0 0;
-    }
-
-    .product-head p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .product-card {
-      background: var(--paper);
-      border: 1px solid #e7e2d7;
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 8px 25px rgba(64, 88, 62, 0.04);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-thumb {
-      height: 155px;
-      border-radius: 13px;
-      background: #f5f2e7;
-      border: 1px solid #ece8dc;
-      display: grid;
-      place-items: center;
-      padding: 14px;
-      transition: transform 0.3s ease;
-    }
-
-    .product-card:hover .product-thumb {
-      transform: translateY(-2px);
-    }
-
-    .product-thumb svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .product-info {
-      padding: 14px 4px 4px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .product-info h3 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .product-info p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      flex: 1;
-    }
-
-    .product-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .price {
-      font-weight: 800;
-      color: var(--green);
-      font-size: 0.95rem;
-    }
-
-    .small-btn {
-      border: 0;
-      background: var(--green);
-      color: #fff;
-      border-radius: 99px;
-      padding: 8px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-
-    .small-btn:hover {
-      background: #31452f;
-    }
-
-    /* Donate Section & Form */
-    .donate-wrap {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .donate-intro {
-      position: sticky;
-      top: 100px;
-    }
-
-    .donate-intro h2 {
-      font-size: clamp(2rem, 3.5vw, 2.6rem);
-      line-height: 1.08;
-      letter-spacing: -0.05em;
-      margin: 12px 0;
-    }
-
-    .donate-intro p {
-      color: var(--muted);
-    }
-
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0;
-    }
-
-    .check-list li {
-      padding: 8px 0;
-      color: #4e5d4a;
-      display: flex;
-      gap: 10px;
-      font-size: 0.92rem;
-    }
-
-    .check-list li:before {
-      content: "✓";
-      font-weight: 900;
-      color: var(--green);
-      background: #e3e8d9;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      flex: none;
-      font-size: 0.8rem;
-    }
-
-    .form-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: clamp(20px, 4vw, 30px);
-      box-shadow: var(--shadow);
-    }
-
-    .form-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
-    }
-
-    .form-card > p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-    }
-
-    .form-card h4 {
-      font-size: 0.98rem;
-      color: var(--green);
-      margin: 10px 0 0;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      width: 100%;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #465345;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      border: 1px solid #dddccf;
-      border-radius: 12px;
-      background: #fffefb;
-      padding: 11px 13px;
-      color: var(--ink);
-      outline: none;
-      font-size: 16px;
-      transition: border 0.2s, box-shadow 0.2s;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--green2);
-      box-shadow: 0 0 0 3px rgba(174, 185, 156, 0.27);
-    }
-
-    .field textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .field input[type="file"] {
-      padding: 10px;
-      font-size: 0.82rem;
-    }
-
-    .checkbox-label {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-weight: 500 !important;
-      cursor: pointer;
-    }
-
-    .form-card input[type="checkbox"] {
-      accent-color: var(--green);
-      flex-shrink: 0;
-      width: auto;
-      margin-top: 4px;
-    }
-
-    .form-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 14px 0;
-    }
-
-    .submit-btn {
-      width: 100%;
-      border: 0;
-      background: var(--green);
-      color: #fff;
-      border-radius: 99px;
-      padding: 14px;
-      font-weight: 800;
-      transition: background 0.2s;
-    }
-
-    .submit-btn:hover {
-      background: #31452f;
-    }
-
-    .success {
-      display: none;
-      margin-top: 14px;
-      padding: 13px 15px;
-      background: #e8efdf;
-      border: 1px solid #cbd9bd;
-      border-radius: 12px;
-      color: #385238;
-      font-size: 0.88rem;
-    }
-
-    /* Contact & Footer */
-    .contact {
-      background: #40583e;
-      color: #f9f7ef;
-      border-radius: 26px;
-      padding: clamp(26px, 4vw, 42px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .contact .eyebrow {
-      color: #d7e0cc;
-    }
-
-    .contact .eyebrow:before {
-      background: #d7e0cc;
-    }
-
-    .contact h2 {
-      font-size: clamp(1.75rem, 3vw, 2.2rem);
-      letter-spacing: -0.05em;
-      margin: 8px 0;
-    }
-
-    .contact p {
-      color: #e0e6d8;
-      margin: 0;
-    }
-
-    .contact .btn {
-      border-color: #f9f7ef;
-      color: #40583e;
-      background: #f9f7ef;
-      white-space: nowrap;
-    }
-
-    .footer {
-      padding: 28px 0 24px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 50;
-      background: #31452f;
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(15px);
-      pointer-events: none;
-      transition: 0.25s;
-      font-size: 0.9rem;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 960px) {
-      .showcase-strip {
-        grid-template-columns: 180px 1fr;
-      }
-      .showcase-action {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid var(--line);
-        padding-top: 14px;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .nav-links {
-        gap: 16px;
-      }
-      .hero-panel {
-        grid-template-columns: 1fr 1fr;
-      }
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .products {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .donate-wrap {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .donate-intro {
-        position: static;
-      }
-      .about-copy {
-        padding: 30px 0 30px 28px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      html {
-        scroll-padding-top: 72px;
-      }
-      .menu-toggle {
-        display: grid;
-        place-items: center;
-      }
-      .nav-links {
-        display: none;
-        position: absolute;
-        left: 14px;
-        right: 14px;
-        top: 70px;
-        padding: 14px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        box-shadow: var(--shadow);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
-      }
-      .nav-links.open {
-        display: flex;
-      }
-      .nav-links a {
-        padding: 12px;
-        border-radius: 10px;
-      }
-      .nav-links a:hover {
-        background: #edf0e5;
-      }
-      .nav-cta {
-        text-align: center;
-        margin-top: 6px;
-      }
-      .hero-panel {
-        grid-template-columns: 1fr;
-      }
-      .hero-copy {
-        padding: 28px 22px 14px;
-      }
-      .hero-art {
-        min-height: 210px;
-        padding: 8px 18px 24px;
-      }
-      .wristrest-svg {
-        max-width: 290px;
-      }
-      .floating-note {
-        bottom: 12px;
-        left: 20px;
-        font-size: 0.74rem;
-        padding: 8px 12px;
-      }
-      .showcase-strip {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 14px;
-      }
-      .showcase-thumb-box {
-        height: 140px;
-      }
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-      .about-copy {
-        padding: 26px 22px 14px;
-      }
-      .about-visual {
-        min-height: 190px;
-        padding: 16px 22px 24px;
-      }
-      .about-visual svg {
-        max-width: 260px;
-      }
-      .product-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .product-card {
-        padding: 9px;
-      }
-      .product-thumb {
-        height: 125px;
-      }
-      .product-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .small-btn {
-        width: 100%;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .field.full {
-        grid-column: auto;
-      }
-      .contact {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .contact .btn {
-        width: 100%;
-      }
-      .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .footer-links {
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .toast {
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 375px) {
-      .actions .btn {
-        width: 100%;
-      }
-      .steps {
-        grid-template-columns: 1fr;
-      }
-      .products {
-        grid-template-columns: 1fr;
-      }
-      .product-thumb {
-        height: 150px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="CycleRest beranda">
-        <span class="brand-mark">✦</span>CycleRest
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#donate">Donate Cushion</a>
-        <a href="#products">Our Product</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#donate">Start Donating ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero & Featured Wrist Rest di Halaman Pertama -->
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-panel">
-          <div class="hero-copy">
-            <div class="eyebrow">Sustainable comfort</div>
-            <h1>Rest Better. Waste Less.<br><span>Small Change. Big Impact.</span></h1>
-            <p>Mengubah spons cushion kosmetik yang tak terpakai menjadi wrist rest ergonomis dan nyaman untuk menemani aktivitas kerjamu.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#donate">♻ Donate Cushion <span>→</span></a>
-              <a class="btn btn-outline" href="#products">Explore Our Product <span>→</span></a>
-            </div>
-          </div>
-          <div class="hero-art">
-            <svg class="wristrest-svg" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi CycleRest Ergonomic Wrist Rest">
-              <ellipse cx="220" cy="176" rx="170" ry="20" fill="#40583e" fill-opacity="0.12"/>
-              <path d="M44 132C44 96 74 74 114 74H326C366 74 396 96 396 132C396 154 378 168 352 168H88C62 168 44 154 44 132Z" fill="#e9dfd0" stroke="#40583e" stroke-width="2.5"/>
-              <path d="M52 118C52 88 80 68 118 68H322C360 68 388 88 388 118C388 138 368 150 342 150H98C72 150 52 138 52 118Z" fill="#fffdf7" stroke="#40583e" stroke-width="2.5"/>
-              <path d="M84 106C140 94 300 94 356 106" stroke="#aeb99c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
-              <path d="M74 134C135 144 305 144 366 134" stroke="#71866a" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-            </svg>
-            <div class="floating-note">✦ Handcrafted Upcycled Wrist Rest</div>
-          </div>
-        </div>
-
-        <!-- Preview Produk Wrist Rest di Halaman Pertama -->
-        <div class="showcase-strip">
-          <div class="showcase-thumb-box">
-            <svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CycleRest Signature Wrist Rest">
-              <ellipse cx="120" cy="96" rx="92" ry="11" fill="#40583e" fill-opacity="0.12"/>
-              <rect x="24" y="42" width="192" height="46" rx="23" fill="#e9dfd0" stroke="#40583e" stroke-width="2.2"/>
-              <rect x="28" y="35" width="184" height="42" rx="21" fill="#fffdf7" stroke="#40583e" stroke-width="2.2"/>
-              <path d="M52 56H188" stroke="#71866a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7"/>
-            </svg>
-          </div>
-          <div class="showcase-body">
-            <span class="showcase-badge">Signature Product • Ready Stock</span>
-            <h2>CycleRest Ergonomic Wrist Rest</h2>
-            <p>Dirancang khusus untuk menopang pergelangan tangan saat mengetik seharian. Menggunakan isian spons cushion tersterilisasi dengan sarung kain katun alami yang lembut dan sejuk.</p>
-            <div class="showcase-specs">
-              <span>✓ Ukuran 36 × 8 × 2 cm</span>
-              <span>✓ 100% Hygienic Sterilized Foam</span>
-              <span>✓ Washable Linen Cover</span>
-            </div>
-          </div>
-          <div class="showcase-action">
-            <div>
-              <div style="font-size: 0.78rem; color: var(--muted);">Mulai dari</div>
-              <div class="showcase-price">Rp 29.900</div>
-            </div>
-            <button class="btn btn-primary" type="button" onclick="orderWhatsApp('CycleRest Ergonomic Wrist Rest', 'Rp 29.900')">Pesan Sekarang ↗</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">How it works</div>
-          <h2>From Vanity to Desk</h2>
-          <p>Empat langkah sederhana mengubah sisa spons cushion kosmetik menjadi penopang tangan yang bersih, empuk, dan fungsional.</p>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <div class="step-icon">📦</div>
-            <h3>1. Collect</h3>
-            <p>Kumpulkan puff atau spons cushion yang sudah habis terpakai.</p>
-          </div>
-          <div class="step">
-            <div class="step-icon">🫧</div>
-            <h3>2. Sanitize</h3>
-            <p>Pencucian bertahap dan sterilisasi menyeluruh hingga higienis.</p>
-          </div>
-          <div class="step">
-            <div class="step-icon">🪡</div>
-            <h3>3. Craft</h3>
-            <p>Dibentuk ulang dan dibalut kain alami yang lembut di kulit.</p>
-          </div>
-          <div class="step">
-            <div class="step-icon">🤍</div>
-            <h3>4. Comfort</h3>
-            <p>Siap menopang pergelangan tanganmu dengan nyaman.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Us -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-copy">
-            <div class="eyebrow">About Us</div>
-            <h2>Rest Better. Waste Less.<br>Small Change. Big Impact.</h2>
-            <p>Setiap tahun ribuan spons kosmetik berakhir menjadi limbah yang sulit terurai. CycleRest hadir memberi kehidupan kedua bagi material empuk tersebut—mengolahnya secara higienis menjadi wrist rest minimalis yang ramah lingkungan dan nyaman dipakai bekerja setiap hari.</p>
-            <div class="impact-line">
-              <span>🌿 Zero-Waste Initiative</span>
-              <span>🧼 Medical-Grade Sanitization</span>
-              <span>🤍 Locally Handcrafted</span>
-            </div>
-          </div>
-          <div class="about-visual">
-            <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi bantalan wrist rest CycleRest">
-              <ellipse cx="180" cy="152" rx="142" ry="16" fill="#40583e" fill-opacity="0.12"/>
-              <path d="M36 112C36 82 62 64 98 64H262C298 64 324 82 324 112C324 130 308 142 284 142H76C52 142 36 130 36 112Z" fill="#71866a" stroke="#40583e" stroke-width="2.4"/>
-              <path d="M44 100C44 74 68 58 102 58H258C292 58 316 74 316 100C316 116 298 126 274 126H86C62 126 44 116 44 100Z" fill="#fffdf7" stroke="#40583e" stroke-width="2.4"/>
-              <circle cx="180" cy="92" r="14" fill="#e7eadb" stroke="#40583e" stroke-width="2"/>
-              <path d="M180 85V99M173 92H187" stroke="#40583e" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Product -->
-    <section class="section" id="products">
-      <div class="container">
-        <div class="product-section">
-          <div class="product-head">
-            <div>
-              <div class="eyebrow">Our product</div>
-              <h2>Crafted for Everyday Comfort</h2>
-            </div>
-            <p>Pilih varian wrist rest sesuai kebutuhan dan warna favoritmu.</p>
-          </div>
-          <div class="products">
-            <article class="product-card">
-              <div class="product-thumb">
-                <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oatmeal Classic Wrist Rest">
-                  <ellipse cx="110" cy="88" rx="84" ry="10" fill="#40583e" fill-opacity="0.12"/>
-                  <rect x="22" y="36" width="176" height="44" rx="22" fill="#e9dfd0" stroke="#40583e" stroke-width="2.2"/>
-                  <rect x="26" y="30" width="168" height="38" rx="19" fill="#fffdf7" stroke="#40583e" stroke-width="2.2"/>
-                </svg>
-              </div>
-              <div class="product-info">
-                <h3>Oatmeal Classic</h3>
-                <p>Wrist rest standar dengan balutan kain katun oatmeal hangat yang lembut.</p>
-                <div class="product-bottom">
-                  <span class="price">Rp 29.900</span>
-                  <button class="small-btn" type="button" onclick="orderWhatsApp('Oatmeal Classic Wrist Rest', 'Rp 29.900')">Order via WA</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-thumb">
-                <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sage Desk Rest">
-                  <ellipse cx="110" cy="88" rx="84" ry="10" fill="#40583e" fill-opacity="0.12"/>
-                  <rect x="22" y="36" width="176" height="44" rx="22" fill="#aeb99c" stroke="#40583e" stroke-width="2.2"/>
-                  <rect x="26" y="30" width="168" height="38" rx="19" fill="#dfe3cf" stroke="#40583e" stroke-width="2.2"/>
-                </svg>
-              </div>
-              <div class="product-info">
-                <h3>Sage Desk Rest</h3>
-                <p>Warna hijau sage menenangkan dengan kepadatan spons ekstra lembut.</p>
-                <div class="product-bottom">
-                  <span class="price">Rp 29.900</span>
-                  <button class="small-btn" type="button" onclick="orderWhatsApp('Sage Desk Rest', 'Rp 29.900')">Order via WA</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-thumb">
-                <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sandstone Mini Rest">
-                  <ellipse cx="110" cy="88" rx="52" ry="9" fill="#40583e" fill-opacity="0.12"/>
-                  <rect x="56" y="38" width="108" height="42" rx="21" fill="#d8cbb8" stroke="#40583e" stroke-width="2.2"/>
-                  <rect x="60" y="32" width="100" height="36" rx="18" fill="#f5efe4" stroke="#40583e" stroke-width="2.2"/>
-                </svg>
-              </div>
-              <div class="product-info">
-                <h3>Sandstone Mini Rest</h3>
-                <p>Penopang pergelangan ukuran ringkas yang praktis dan mudah dibawa.</p>
-                <div class="product-bottom">
-                  <span class="price">Rp 29.900</span>
-                  <button class="small-btn" type="button" onclick="orderWhatsApp('Sandstone Mini Rest', 'Rp 29.900')">Order via WA</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-thumb">
-                <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forest Full-Size Wrist Rest">
-                  <ellipse cx="110" cy="88" rx="88" ry="10" fill="#40583e" fill-opacity="0.12"/>
-                  <rect x="18" y="36" width="184" height="44" rx="22" fill="#71866a" stroke="#40583e" stroke-width="2.2"/>
-                  <rect x="22" y="30" width="176" height="38" rx="19" fill="#95a88d" stroke="#40583e" stroke-width="2.2"/>
-                </svg>
-              </div>
-              <div class="product-info">
-                <h3>Forest Full-Size</h3>
-                <p>Ukuran panjang dengan balutan kain hijau hutan dan jahitan tepi rapi.</p>
-                <div class="product-bottom">
-                  <span class="price">Rp 29.900</span>
-                  <button class="small-btn" type="button" onclick="orderWhatsApp('Forest Full-Size Wrist Rest', 'Rp 29.900')">Order via WA</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Donate Cushion -->
-    <section class="section" id="donate">
-      <div class="container donate-wrap">
-        <div class="donate-intro">
-          <div class="eyebrow">Donate cushion</div>
-          <h2>Turn Your Empty Cushion Into Comfort</h2>
-          <p>Punya spons atau puff cushion bekas yang sudah tidak dipakai? Donasikan kepada kami agar tidak menumpuk menjadi limbah kosmetik.</p>
-          <ul class="check-list">
-            <li>Menerima semua merek puff & spons cushion</li>
-            <li>Cukup bersihkan sisa bedak/foundation permukaan</li>
-            <li>Tersedia opsi drop-off maupun pengiriman kurir</li>
-            <li>Dapatkan voucher diskon 15% untuk setiap donasi</li>
-          </ul>
-        </div>
-
-        <form class="form-card" id="donateForm">
-          <h3>Form Donasi Cushion</h3>
-          <p>Isi data di bawah ini dan lanjutkan konfirmasi langsung ke WhatsApp admin kami.</p>
-          <div class="form-grid">
-            <h4 class="full">Informasi Donatur</h4>
-            <div class="field">
-              <label for="name">Nama Lengkap *</label>
-              <input id="name" name="name" type="text" placeholder="Contoh: Nadia Putri" required>
-            </div>
-            <div class="field">
-              <label for="whatsapp">Nomor WhatsApp *</label>
-              <input id="whatsapp" name="whatsapp" type="tel" placeholder="0812-3456-7890" required>
-            </div>
-            <div class="field full">
-              <label for="email">Email (Opsional)</label>
-              <input id="email" name="email" type="email" placeholder="nama@email.com">
-            </div>
-
-            <h4 class="full">Detail Donasi</h4>
-            <div class="field">
-              <label for="count">Jumlah Spons Cushion *</label>
-              <input id="count" name="count" type="number" min="1" value="3" required>
-            </div>
-            <div class="field">
-              <label for="condition">Kondisi Spons *</label>
-              <select id="condition" name="condition" required>
-                <option value="Utuh & masih empuk">Utuh & masih empuk</option>
-                <option value="Sedikit berubah warna">Sedikit berubah warna</option>
-                <option value="Sudah dicuci bersih">Sudah dicuci bersih</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="brand">Merek / Jenis Cushion (Opsional)</label>
-              <input id="brand" name="brand" type="text" placeholder="Contoh: Somethinc, Skintific, dll">
-            </div>
-            <div class="field">
-              <label for="method">Metode Penyerahan *</label>
-              <select id="method" name="method" required>
-                <option value="Drop-off ke Drop Point">Drop-off ke Drop Point</option>
-                <option value="Kirim via Ekspedisi / Kurir">Kirim via Ekspedisi / Kurir</option>
-                <option value="Pick-up Area Yogyakarta">Pick-up Area Yogyakarta</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="address">Alamat Lengkap / Lokasi Drop-off *</label>
-              <textarea id="address" name="address" placeholder="Tuliskan alamat lengkap atau titik drop-off..." required></textarea>
-            </div>
-            <div class="field">
-              <label for="pickupDate">Rencana Tanggal Kirim / Pick-up *</label>
-              <input id="pickupDate" name="pickupDate" type="date" required>
-            </div>
-            <div class="field">
-              <label for="photo">Foto Spons Cushion (Opsional)</label>
-              <input id="photo" name="photo" type="file" accept="image/*">
-            </div>
-            <div class="field full">
-              <label for="notes">Catatan Tambahan</label>
-              <textarea id="notes" name="notes" placeholder="Catatan warna yang diinginkan untuk voucher atau detail lainnya..."></textarea>
-            </div>
-            <div class="field full">
-              <label class="checkbox-label">
-                <input type="checkbox" id="agreement" required>
-                <span>Saya menyatakan bahwa spons cushion yang didonasikan adalah barang bekas pakai pribadi yang layak untuk didaur ulang.</span>
-              </label>
-            </div>
-          </div>
-          <p class="form-note">* Setelah menekan tombol di bawah, kamu akan diarahkan ke WhatsApp untuk mendapatkan alamat tujuan pengiriman dan kode voucher.</p>
-          <button class="submit-btn" type="submit">Kirim Donasi via WhatsApp ↗</button>
-          <div class="success" id="formSuccess"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact">
-          <div>
-            <div class="eyebrow">Contact us</div>
-            <h2>Punya Pertanyaan atau Kolaborasi?</h2>
-            <p>Hubungi tim CycleRest untuk informasi drop-point donasi, pesanan custom, atau kemitraan komunitas.</p>
-          </div>
-          <button class="btn" type="button" onclick="chatAdminWhatsApp()">Chat via WhatsApp ↗</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>© 2026 CycleRest • Rest Better. Waste Less. Small Change. Big Impact.</div>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#donate">Donate</a>
-        <a href="#products">Product</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    // =========================================================================
-    // PENGATURAN NOMOR WHATSAPP KAMU (ISI DI SINI)
-    // Gunakan format kode negara tanpa tanda + atau spasi (Contoh: "6281234567890")
-    // =========================================================================
-    const NOMOR_WHATSAPP_ADMIN = "6281226440002";
-    // =========================================================================
-
-    function kirimKeWhatsApp(pesan) {
-      const nomorBersih = NOMOR_WHATSAPP_ADMIN.replace(/[^0-9]/g, "");
-      if (!nomorBersih || nomorBersih.includes("X") || nomorBersih.length < 10) {
-        showToast("Nomor WA belum diisi di kode! Silakan isi NOMOR_WHATSAPP_ADMIN terlebih dahulu.");
-        return;
-      }
-      const url = `https://wa.me/${nomorBersih}?text=${encodeURIComponent(pesan)}`;
-      window.open(url, "_blank");
-    }
-
-    function orderWhatsApp(namaProduk, harga) {
-      const pesan = `Halo CycleRest! Saya tertarik untuk memesan:\n\n• Produk: *${namaProduk}*\n• Harga: *${harga}*\n\nApakah stoknya tersedia?`;
-      kirimKeWhatsApp(pesan);
-    }
-
-    function chatAdminWhatsApp() {
-      const pesan = "Halo CycleRest! Saya ingin bertanya seputar produk wrist rest / program donasi cushion.";
-      kirimKeWhatsApp(pesan);
-    }
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    const toast = document.getElementById("toast");
-    const form = document.getElementById("donateForm");
-    const formSuccess = document.getElementById("formSuccess");
-
-    menuToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    let toastTimer;
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const name = data.get("name").trim();
-      const whatsapp = data.get("whatsapp").trim();
-      const count = data.get("count");
-      const condition = data.get("condition");
-      const method = data.get("method");
-      const address = data.get("address").trim();
-      const pickupDate = data.get("pickupDate");
-      const notes = data.get("notes").trim();
-
-      const pesanDonasi =
-        `Halo CycleRest! Saya ingin mendonasikan spons cushion:\n\n` +
-        `• Nama: *${name}*\n` +
-        `• No. WA: ${whatsapp}\n` +
-        `• Jumlah: *${count} pcs*\n` +
-        `• Kondisi: ${condition}\n` +
-        `• Metode: ${method}\n` +
-        `• Alamat/Lokasi: ${address}\n` +
-        `• Rencana Tanggal: ${pickupDate}` +
-        (notes ? `\n• Catatan: ${notes}` : ``);
-
-      formSuccess.style.display = "block";
-      formSuccess.innerHTML = `Terima kasih, <strong>${name}</strong>! Data donasi <strong>${count} spons cushion</strong> siap dikirim ke WhatsApp.`;
-      showToast("Membuka WhatsApp untuk konfirmasi donasi...");
-      kirimKeWhatsApp(pesanDonasi);
-    });
-  </script>
-</body>
-</html>
