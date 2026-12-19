@@ -1282,9 +1282,16 @@
       showToast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
+   donorWaInput.addEventListener("input", () => {
+      donorWaInput.value = donorWaInput.value.replace(/\D+/g, "");
+    });
+
     function openWa(message) {
       const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = url;
+      }
     }
 
     function orderWa(productName, price) {
@@ -1309,11 +1316,19 @@
       e.preventDefault();
 
       const donorName = document.getElementById("donorName").value.trim();
-      const donorWa = document.getElementById("donorWa").value.trim();
+      const donorWa = donorWaInput.value.replace(/\D+/g, "");
       const city = document.getElementById("city").value.trim();
       const quantity = document.getElementById("quantity").value;
-      const deliveryMethod = document.getElementById("deliveryMethod").value;
+      const partnerEl = document.getElementById("partnerStore") || document.getElementById("deliveryMethod");
+      const partnerStore = partnerEl ? partnerEl.value : "-";
       const notes = document.getElementById("notes").value.trim() || "-";
+
+      if (!/^\d{9,15}$/.test(donorWa)) {
+        donorWaInput.setCustomValidity("Nomor WhatsApp wajib berupa angka (9–15 digit).");
+        donorWaInput.reportValidity();
+        return;
+      }
+      donorWaInput.setCustomValidity("");
 
       const message = [
         "Halo Admin CycleRest, saya ingin mengajukan *Donasi Cushion*:",
@@ -1321,11 +1336,14 @@
         `- No. WA Donatur: ${donorWa}`,
         `- Kota/Wilayah: ${city}`,
         `- Estimasi Jumlah: ${quantity}`,
-        `- Metode Penyerahan: ${deliveryMethod}`,
+        `- Tempat Toko Mitra: ${partnerStore}`,
         `- Catatan: ${notes}`
       ].join("\n");
 
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+      donateSuccess.innerHTML = `Data siap dikirim. Jika WhatsApp belum terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">klik di sini untuk kirim ke WA Admin</a>.`;
       donateSuccess.style.display = "block";
+
       showToast("Mengalihkan ke WhatsApp Admin CycleRest...");
       openWa(message);
     });
